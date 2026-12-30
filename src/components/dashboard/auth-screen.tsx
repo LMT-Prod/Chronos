@@ -97,7 +97,7 @@ export function AuthScreen({
             <h1 className="text-2xl font-bold tracking-tight">
               Chronos
               <span className="mt-1 block text-xs font-medium tracking-wide text-muted-foreground">
-                By LMT Media
+                By LMT Media · par Zeimacode
               </span>
             </h1>
           </div>

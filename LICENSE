@@ -1,0 +1,114 @@
+LICENCE SOURCE DISPONIBLE CHRONOS 1.0
+Copyright (c) 2026 LMT Media
+Chronos By LMT Media par Zeimacode
+
+La présente licence est une licence propriétaire de code source disponible.
+Elle n'est pas une licence open source et n'accorde que les droits qui y sont
+expressément énumérés.
+
+1. DÉFINITIONS
+
+« Logiciel » désigne le code source, la documentation, les scripts, les
+migrations, les fichiers de configuration d'exemple et les ressources du
+présent dépôt, à l'exclusion des marques, logos et éléments de marque visés à
+la section 6.
+
+« Titulaire » désigne LMT Media, titulaire des droits sur le Logiciel.
+
+« Auteur » désigne Zeimacode, crédité « Chronos By LMT Media par Zeimacode ».
+
+« Vous » désigne toute personne physique ou morale qui utilise le Logiciel.
+
+« Modification » désigne toute adaptation, traduction, correction, ajout,
+suppression, portage ou création d'une œuvre dérivée du Logiciel.
+
+« Fork » désigne la création d'une copie du dépôt, notamment sur une
+plateforme d'hébergement de code, en vue de modifier, faire évoluer, publier
+ou redistribuer le Logiciel.
+
+2. DROITS ACCORDÉS
+
+Sous réserve du respect de la présente licence, le Titulaire Vous accorde une
+licence mondiale, non exclusive, non transférable, pour la durée des droits de
+propriété intellectuelle applicables, afin de :
+
+a) consulter, télécharger et cloner le Logiciel ;
+
+b) installer, exécuter et utiliser le Logiciel non modifié, y compris par les
+membres de Votre organisation pour vos besoins internes et à des fins
+commerciales ou non commerciales ;
+
+c) réaliser des copies de sauvegarde du Logiciel non modifié.
+
+Cette licence est résiliée de plein droit en cas de manquement à ses termes.
+
+3. RESTRICTIONS
+
+Sauf accord écrit préalable du Titulaire, Vous ne pouvez pas :
+
+a) modifier le Logiciel ni créer d'œuvre dérivée ;
+
+b) forker le Logiciel, ni publier, distribuer, sous-licencier, vendre, louer,
+prêter ou mettre à disposition une copie du Logiciel ou une œuvre dérivée ;
+
+c) proposer le Logiciel ou une œuvre dérivée en tant que service hébergé à des
+tiers ;
+
+d) supprimer, masquer ou altérer les mentions de propriété, de licence, de
+crédit ou de marque ;
+
+e) utiliser les marques, logos ou éléments de marque de LMT Media ou de
+l'Auteur pour identifier un produit ou un service, ou suggérer une affiliation.
+
+Toute demande d'autorisation de modification, de fork ou de distribution doit
+être adressée par écrit au Titulaire, aux coordonnées publiées dans le dépôt
+officiel du projet, et doit faire l'objet d'un accord écrit avant toute mise
+en œuvre. L'accord peut être refusé ou assorti de conditions.
+
+4. CRÉDIT
+
+Toute copie autorisée, tout fork autorisé et toute œuvre dérivée autorisée,
+ainsi que tout déploiement public du Logiciel, doivent conserver et afficher
+de manière visible le crédit « Chronos By LMT Media par Zeimacode » dans le
+README du projet et dans l'interface de l'application (pied de page ou écran
+« À propos »), ainsi que les mentions de copyright et de licence.
+
+5. CONTRIBUTIONS
+
+Toute contribution au Logiciel, y compris une proposition de modification, est
+soumise à l'accord écrit préalable du Titulaire. Cet accord précise les droits
+de propriété intellectuelle applicables à la contribution et les modalités de
+son intégration.
+
+6. MARQUES ET LOGOS
+
+La présente licence ne concède aucun droit d'utilisation des marques, logos,
+noms commerciaux ou autres éléments d'identité de LMT Media ou de l'Auteur,
+autre que le droit de reproduire la mention de crédit prévue à la section 4.
+
+7. RÉSILIATION
+
+Toute violation de la présente licence met fin automatiquement aux droits
+accordés. Vous devez alors cesser tout usage du Logiciel et supprimer toutes
+les copies en votre possession. Les sections 3 à 6 et 8 à 10 survivent à la
+résiliation.
+
+8. GARANTIE ET RESPONSABILITÉ
+
+Le Logiciel est fourni « en l'état », sans garantie d'aucune sorte, expresse ou
+implicite, y compris sans garantie de conformité, d'adéquation à un usage
+particulier ou d'absence de contrefaçon. Dans la mesure permise par le droit
+applicable, le Titulaire et l'Auteur ne sauraient être tenus responsables de
+tout dommage direct ou indirect lié à l'utilisation ou à l'impossibilité
+d'utiliser le Logiciel.
+
+9. DROIT APPLICABLE
+
+La présente licence est régie par le droit français. Tout litige relève des
+juridictions françaises compétentes, sous réserve des règles impératives
+applicables.
+
+10. ACCEPTATION
+
+En utilisant le Logiciel, Vous acceptez la présente licence. Si Vous n'acceptez
+pas ses termes, n'utilisez pas le Logiciel.

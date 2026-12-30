@@ -470,7 +470,7 @@ export default function Home({
       </main>
       <footer className="mx-auto flex max-w-7xl flex-col justify-between gap-2 border-t px-4 py-6 text-xs text-muted-foreground sm:flex-row md:px-6">
         <span>
-          Chronos By LMT Media{" "}
+          Chronos By LMT Media par Zeimacode{" "}
           <span className="mx-2 text-primary" aria-hidden="true">
             ●
           </span>

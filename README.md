@@ -2,6 +2,8 @@
 
 # Chronos By LMT Media
 
+**par Zeimacode**
+
 **Au moins, tu n'auras plus l'excuse de dire, tu ne savais pas....**
 
 Un espace commun pour organiser les disponibilités, préparer les épisodes, répartir les tâches et prévenir l’équipe sur Discord.
@@ -47,6 +49,7 @@ L’application comprend cinq espaces :
 - [Sécurité et données conservées](#sécurité-et-données-conservées)
 - [Dépannage](#dépannage)
 - [Limites actuelles](#limites-actuelles)
+- [Licence](#licence)
 - [Contribuer et signaler un problème](#contribuer-et-signaler-un-problème)
 - [Documentation officielle](#documentation-officielle)
 
@@ -1209,16 +1212,33 @@ L’API affiche le statut de l’erreur Discord avec un extrait de réponse. Ne 
 
 ---
 
+## Licence
+
+Chronos By LMT Media par Zeimacode est distribué sous la **Licence Source Disponible Chronos 1.0** (voir [LICENSE](LICENSE)). Ce n'est pas une licence open source.
+
+- **Autorisé** : consulter, installer et utiliser le Logiciel non modifié, y compris pour un usage interne, commercial ou non commercial.
+- **Interdit sans accord écrit préalable du Titulaire** : modifier, forker, créer une œuvre dérivée, redistribuer, revendre ou proposer le Logiciel en service hébergé.
+- **Crédit obligatoire** : conserver et afficher « Chronos By LMT Media par Zeimacode » dans le README et dans l'interface de l'application.
+- **Marque exclue** : les logos et éléments d'identité de LMT Media ne sont pas couverts par la licence.
+- **Toute contribution** (y compris une proposition de modification) nécessite un accord écrit préalable.
+
+Pour demander une autorisation de modification, de fork ou de distribution, contacter le Titulaire par écrit avant toute mise en œuvre, aux coordonnées publiées dans le dépôt officiel du projet.
+
+---
+
 ## Contribuer et signaler un problème
+
+Toute modification ou tout fork est soumis à l'accord écrit préalable du Titulaire (voir la [Licence](#licence)).
 
 Pour proposer une modification :
 
-1. Décrire le besoin et le comportement attendu.
-2. Travailler sur une branche ou une copie dédiée.
-3. Utiliser une base de développement/test séparée.
-4. Exécuter les contrôles adaptés au changement.
-5. Documenter les migrations et les nouvelles variables.
-6. Fournir les étapes pour vérifier le résultat.
+1. Contacter le Titulaire et obtenir un accord écrit avant toute modification ou tout fork.
+2. Décrire le besoin et le comportement attendu.
+3. Travailler sur une branche ou une copie dédiée.
+4. Utiliser une base de développement/test séparée.
+5. Exécuter les contrôles adaptés au changement.
+6. Documenter les migrations et les nouvelles variables.
+7. Fournir les étapes pour vérifier le résultat.
 
 Pour un signalement, indiquer :
 
@@ -1228,7 +1248,7 @@ Pour un signalement, indiquer :
 - Le message affiché et l’heure approximative.
 - Les erreurs serveur pertinentes, après masquage des informations sensibles.
 
-La configuration privée d’une installation ne doit pas être jointe à un ticket. Les modalités de réutilisation et de diffusion du projet sont à préciser avec **LMT Media** ; ce README ne constitue pas, à lui seul, une licence de distribution.
+La configuration privée d’une installation ne doit pas être jointe à un ticket. Les conditions de réutilisation et de diffusion sont fixées par la [Licence](#licence) ; toute modification ou tout fork nécessite l’accord écrit préalable du Titulaire.
 
 ## Documentation officielle
 
@@ -1243,7 +1263,7 @@ La configuration privée d’une installation ne doit pas être jointe à un tic
 
 <div align="center">
 
-**Chronos By LMT Media**
+**Chronos By LMT Media par Zeimacode**
 
 Le collectif, au même endroit.
 
