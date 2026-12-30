@@ -1214,7 +1214,7 @@ L’API affiche le statut de l’erreur Discord avec un extrait de réponse. Ne 
 
 ## Licence
 
-Chronos By LMT Media par Zeimacode est distribué sous la **Licence Source Disponible Chronos 1.0** (voir [LICENSE](LICENSE)). Ce n'est pas une licence open source.
+Chronos By LMT Media par Zeimacode est créé et détenu par Zeimacode, pour l'association LMT Media. Le Logiciel est distribué sous la **Licence Source Disponible Chronos 1.0** (voir [LICENSE](LICENSE)). Ce n'est pas une licence open source.
 
 - **Autorisé** : consulter, installer et utiliser le Logiciel non modifié, y compris pour un usage interne, commercial ou non commercial.
 - **Interdit sans accord écrit préalable du Titulaire** : modifier, forker, créer une œuvre dérivée, redistribuer, revendre ou proposer le Logiciel en service hébergé.

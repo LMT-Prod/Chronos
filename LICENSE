@@ -1,10 +1,13 @@
 LICENCE SOURCE DISPONIBLE CHRONOS 1.0
-Copyright (c) 2026 LMT Media
+Copyright (c) 2026 Zeimacode
 Chronos By LMT Media par Zeimacode
 
 La présente licence est une licence propriétaire de code source disponible.
 Elle n'est pas une licence open source et n'accorde que les droits qui y sont
 expressément énumérés.
+
+Le Logiciel a été créé par Zeimacode pour l'association LMT Media. Les droits
+de propriété intellectuelle sur le Logiciel appartiennent à Zeimacode.
 
 1. DÉFINITIONS
 
@@ -13,9 +16,9 @@ migrations, les fichiers de configuration d'exemple et les ressources du
 présent dépôt, à l'exclusion des marques, logos et éléments de marque visés à
 la section 6.
 
-« Titulaire » désigne LMT Media, titulaire des droits sur le Logiciel.
-
-« Auteur » désigne Zeimacode, crédité « Chronos By LMT Media par Zeimacode ».
+« Titulaire » désigne Zeimacode, créateur du Logiciel et titulaire des droits de
+propriété intellectuelle sur celui-ci, crédité « Chronos By LMT Media par
+Zeimacode ».
 
 « Vous » désigne toute personne physique ou morale qui utilise le Logiciel.
 
@@ -57,8 +60,8 @@ tiers ;
 d) supprimer, masquer ou altérer les mentions de propriété, de licence, de
 crédit ou de marque ;
 
-e) utiliser les marques, logos ou éléments de marque de LMT Media ou de
-l'Auteur pour identifier un produit ou un service, ou suggérer une affiliation.
+e) utiliser les marques, logos ou éléments de marque de LMT Media ou du
+Titulaire pour identifier un produit ou un service, ou suggérer une affiliation.
 
 Toute demande d'autorisation de modification, de fork ou de distribution doit
 être adressée par écrit au Titulaire, aux coordonnées publiées dans le dépôt
@@ -83,7 +86,7 @@ son intégration.
 6. MARQUES ET LOGOS
 
 La présente licence ne concède aucun droit d'utilisation des marques, logos,
-noms commerciaux ou autres éléments d'identité de LMT Media ou de l'Auteur,
+noms commerciaux ou autres éléments d'identité de LMT Media ou du Titulaire,
 autre que le droit de reproduire la mention de crédit prévue à la section 4.
 
 7. RÉSILIATION
@@ -98,9 +101,9 @@ résiliation.
 Le Logiciel est fourni « en l'état », sans garantie d'aucune sorte, expresse ou
 implicite, y compris sans garantie de conformité, d'adéquation à un usage
 particulier ou d'absence de contrefaçon. Dans la mesure permise par le droit
-applicable, le Titulaire et l'Auteur ne sauraient être tenus responsables de
-tout dommage direct ou indirect lié à l'utilisation ou à l'impossibilité
-d'utiliser le Logiciel.
+applicable, le Titulaire ne saurait être tenu responsable de tout dommage
+direct ou indirect lié à l'utilisation ou à l'impossibilité d'utiliser le
+Logiciel.
 
 9. DROIT APPLICABLE
 
