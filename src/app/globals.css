@@ -1,0 +1,93 @@
+@import "tailwindcss";
+:root {
+  color-scheme: dark;
+  --background: oklch(0.16 0.006 300);
+  --foreground: oklch(0.97 0.002 300);
+  --card: oklch(0.2 0.008 300);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.645 0.246 16.44);
+  /* Encre sombre sur le rose : le blanc ne dépasse pas 3,8:1, et assombrir
+     le rose rendrait le texte d’accent illisible sur le fond. */
+  --primary-foreground: oklch(0.17 0.04 16);
+  --primary-hover: color-mix(in oklch, var(--primary) 88%, white);
+  --secondary: oklch(0.25 0.008 300);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.25 0.008 300);
+  --muted-foreground: oklch(0.7 0.01 300);
+  --accent: oklch(0.28 0.008 300);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.73 0.18 28);
+  --destructive-foreground: oklch(0.18 0.04 28);
+  --success: oklch(0.78 0.14 155);
+  --success-foreground: oklch(0.2 0.04 155);
+  --warning: oklch(0.82 0.14 85);
+  --warning-foreground: oklch(0.25 0.05 85);
+  --info: oklch(0.78 0.11 230);
+  --info-foreground: oklch(0.2 0.04 230);
+  --border: oklch(1 0 0 / 0.09);
+  --input: oklch(1 0 0 / 0.14);
+  --ring: var(--primary);
+  --radius: 0.75rem;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans);
+  --radius-lg: var(--radius);
+  --animate-wave: wave 1.5s ease-in-out infinite;
+  @keyframes wave {
+    50% {
+      transform: scaleY(0.4);
+    }
+  }
+}
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply m-0 bg-background font-sans text-sm leading-relaxed text-foreground antialiased;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+  button:disabled {
+    @apply cursor-default;
+  }
+  a {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-ring;
+  }
+}

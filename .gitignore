@@ -1,0 +1,30 @@
+# Dépendances et fichiers générés
+node_modules/
+.next/
+/out/
+*.tsbuildinfo
+
+# Configuration privée (conserver le modèle sans secrets)
+.env
+.env.*
+!.env.example
+
+# Configuration locale Vercel
+.vercel/
+
+# Anciennes bases SQLite et sauvegardes
+prisma/*.db*
+*.dump
+
+# Tests, logs et couverture
+playwright-report/
+test-results/
+coverage/
+*.log
+
+# Document de travail local
+/prompt-ia-dashboard-podcast.md
+
+# Fichiers du système
+.DS_Store
+Thumbs.db

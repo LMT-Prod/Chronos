@@ -1,0 +1,224 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+  schemas = ["studio"]
+}
+
+// Membre de l'equipe. role = "ADMIN" ou "MEMBER"
+model Member {
+  id        String         @id @default(cuid())
+  name      String
+  role      String         @default("MEMBER")
+  color     String         @default("#f43f5e")
+  discordId String?        @unique
+  active    Boolean        @default(true)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  user      User?
+  timeWindows TimeWindow[]
+  tasks     Task[]         @relation("TaskAssignee")
+  avail     Availability[] @relation("MemberAvail")
+  dmLogs    DmLog[]
+  publications Publication[] @relation("PublicationOwner")
+  @@schema("studio")
+}
+
+// Une emission (episode de podcast)
+model Emission {
+  id            String     @id @default(cuid())
+  title         String
+  number        Int?
+  date          String? // date d'enregistrement prevue (YYYY-MM-DD)
+  time          String? // heure d'enregistrement (HH:mm)
+  status        String     @default("IDEA") // IDEA | PREP | READY | RECORDED | PUBLISHED
+  description   String?
+  fcValidated   Boolean    @default(false) // fil conducteur valide par un admin
+  fcValidatedBy String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  tasks         Task[]     @relation("EmissionTasks")
+  sequences     Sequence[] @relation("EmissionSequences")
+  docs          Doc[]      @relation("EmissionDocs")
+  publications  Publication[] @relation("EmissionPublications")
+  @@schema("studio")
+}
+
+// Disponibilite d'un membre : date + creneau (MATIN | APRES_MIDI | SOIR)
+// status = "YES" | "MAYBE" | "NO"
+model Availability {
+  id       String @id @default(cuid())
+  memberId String
+  member   Member @relation("MemberAvail", fields: [memberId], references: [id], onDelete: Cascade)
+  date     String
+  slot     String
+  status   String
+
+  @@unique([memberId, date, slot])
+  @@schema("studio")
+}
+
+// Tache liee (ou non) a une emission. category = WRITE | PREP | PRODUCE
+model Task {
+  id         String    @id @default(cuid())
+  emissionId String?
+  emission   Emission? @relation("EmissionTasks", fields: [emissionId], references: [id], onDelete: Cascade)
+  title      String
+  category   String    @default("PREP")
+  assigneeId String?
+  assignee   Member?   @relation("TaskAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  status     String    @default("TODO") // TODO | DOING | DONE
+  dueDate    String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  @@schema("studio")
+}
+
+// Sequence du fil conducteur d'une emission
+model Sequence {
+  id         String   @id @default(cuid())
+  emissionId String
+  emission   Emission @relation("EmissionSequences", fields: [emissionId], references: [id], onDelete: Cascade)
+  order      Int
+  title      String
+  duration   Int? // duree en minutes
+  notes      String?
+  @@schema("studio")
+}
+
+// Doc / lien (lie a une emission ou global si emissionId null)
+model Doc {
+  id         String    @id @default(cuid())
+  emissionId String?
+  emission   Emission? @relation("EmissionDocs", fields: [emissionId], references: [id], onDelete: Cascade)
+  title      String
+  url        String
+  type       String    @default("LINK") // LINK | DOC | BRIEF | ASSET
+  createdAt  DateTime  @default(now())
+  @@schema("studio")
+}
+
+// Reglages cle/valeur (ex: discord_webhook_url, discord_channel_name)
+model Setting {
+  key   String @id
+  value String
+  @@schema("studio")
+}
+
+// Comptes Discord : la validation locale est indépendante du consentement OAuth.
+model User {
+ id String @id @default(cuid())
+ discordId String @unique
+ name String
+ avatar String?
+ status String @default("PENDING")
+ memberId String? @unique
+ member Member? @relation(fields: [memberId], references: [id], onDelete: SetNull)
+ approvedBy String?
+ approvedAt DateTime?
+ createdAt DateTime @default(now())
+ lastLoginAt DateTime @default(now())
+ sessions Session[]
+ events LoginEvent[]
+  @@schema("studio")
+}
+model Session {
+ id String @id @default(cuid())
+ tokenHash String @unique
+ userId String
+ user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+ expiresAt DateTime
+ lastSeenAt DateTime @default(now())
+ createdAt DateTime @default(now())
+ @@index([userId, expiresAt])
+  @@schema("studio")
+}
+model LoginEvent {
+ id String @id @default(cuid())
+ userId String
+ user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+ action String
+ userAgent String?
+ createdAt DateTime @default(now())
+ @@index([createdAt])
+  @@schema("studio")
+}
+// Minutes depuis minuit, dates et heures locales Europe/Paris.
+model TimeWindow {
+ id String @id @default(cuid())
+ memberId String
+ member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+ date String
+ startMinute Int
+ endMinute Int
+ status String @default("YES")
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+  @@index([memberId, date])
+  @@schema("studio")
+}
+// Message prive Discord envoye par Chronos. kind = AVAILABILITY | TASKS | PUBLISH_REVIEW | PUBLISH_DUE | CUSTOM | TEST | CONDUCTOR_VALIDATED
+// status = "SENT" | "FAILED" | "SKIPPED"
+model DmLog {
+  id String @id @default(cuid())
+  memberId String
+  member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  kind String
+  status String
+  detail String?
+  createdAt DateTime @default(now())
+  @@index([memberId, kind, createdAt])
+  @@schema("studio")
+}
+// Publication sur un reseau social. network = INSTAGRAM | TIKTOK | YOUTUBE | FACEBOOK | X | LINKEDIN | DISCORD | OTHER
+// status = DRAFT | PREPARING | REVIEW | VALIDATED | SCHEDULED | PUBLISHED | CANCELED
+model Publication {
+  id String @id @default(cuid())
+  title String
+  content String?
+  network String
+  publishDate String? // YYYY-MM-DD, Europe/Paris
+  publishTime String? // HH:mm
+  status String @default("DRAFT")
+  ownerId String?
+  owner Member? @relation("PublicationOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  emissionId String?
+  emission Emission? @relation("EmissionPublications", fields: [emissionId], references: [id], onDelete: SetNull)
+  validatedBy String?
+  validatedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  media PublicationMedia[]
+  comments PublicationComment[]
+  @@index([publishDate])
+  @@index([status])
+  @@schema("studio")
+}
+// Media d'une publication, par lien. kind = IMAGE | VIDEO | THUMBNAIL | LINK
+model PublicationMedia {
+  id String @id @default(cuid())
+  publicationId String
+  publication Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  kind String
+  label String?
+  url String
+  order Int @default(0)
+  @@index([publicationId])
+  @@schema("studio")
+}
+// Commentaire interne sur une publication. authorName garde le nom si l'auteur est supprime.
+model PublicationComment {
+  id String @id @default(cuid())
+  publicationId String
+  publication Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  authorId String?
+  authorName String
+  content String
+  createdAt DateTime @default(now())
+  @@index([publicationId])
+  @@schema("studio")
+}
